@@ -18,17 +18,18 @@ let jwksFor = '';
 export async function getAdminEmail(request: Request): Promise<string | null> {
 	if (import.meta.env.DEV) return env.ADMIN_EMAIL || 'dev@localhost';
 
-	const team = (env.ACCESS_TEAM_DOMAIN || '').replace(/\/$/, '');
+	// Acepta «equipo.cloudflareaccess.com» o «https://equipo.cloudflareaccess.com».
+	const rawTeam = (env.ACCESS_TEAM_DOMAIN || '').trim().replace(/\/+$/, '');
+	const team = rawTeam && !/^https?:\/\//.test(rawTeam) ? `https://${rawTeam}` : rawTeam;
 	const aud = env.ACCESS_AUD;
 	const token = request.headers.get('cf-access-jwt-assertion');
 	if (!team || !aud || !token) return null;
 
-	if (!jwks || jwksFor !== team) {
-		jwks = createRemoteJWKSet(new URL(`${team}/cdn-cgi/access/certs`));
-		jwksFor = team;
-	}
-
 	try {
+		if (!jwks || jwksFor !== team) {
+			jwks = createRemoteJWKSet(new URL(`${team}/cdn-cgi/access/certs`));
+			jwksFor = team;
+		}
 		const { payload } = await jwtVerify(token, jwks, { issuer: team, audience: aud });
 		const email = typeof payload.email === 'string' ? payload.email.toLowerCase() : null;
 		const allowed = (env.ADMIN_EMAIL || '')

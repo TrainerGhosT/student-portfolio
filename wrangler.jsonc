@@ -1,6 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "dylan-portfolio",
+	// Cuenta personal de Cloudflare donde está la zona dmontoya.dev.
+	"account_id": "0805dc3c9bbd8bd153912d5b06600595",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-10-01",
 	"compatibility_flags": [
@@ -36,8 +38,8 @@
 	// Variables públicas (no secretas). Los secretos van con `wrangler secret put`.
 	"vars": {
 		"ADMIN_EMAIL": "dylanmont15@gmail.com",
-		"ACCESS_TEAM_DOMAIN": "https://TU-EQUIPO.cloudflareaccess.com",
-		"ACCESS_AUD": "",
+		"ACCESS_TEAM_DOMAIN": "https://dmontoya.cloudflareaccess.com",
+		"ACCESS_AUD": "dd89014d0055cbd151aba1a4477b0deb6c6231590681be752058808ac8f807ce",
 		"CONTACT_FROM": "Portafolio Dylan Montoya <notificaciones@dmontoya.dev>",
 		"CONTACT_TO": "contacto@dmontoya.dev",
 		"CONTACT_CC": "",
@@ -57,3 +59,4 @@
 	// Sin subdominio *.workers.dev: el sitio solo responde en dmontoya.dev.
 	"workers_dev": false
 }
+
